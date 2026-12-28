@@ -1,0 +1,169 @@
+{
+  "summary": {
+    "tasks_defined": 3,
+    "attempts_received": 5,
+    "attempts_scored": 5,
+    "tasks_without_attempts": 0,
+    "unknown_attempts": 0,
+    "ambiguous_attempts": 0,
+    "duplicate_task_ids": [],
+    "attempts": 5,
+    "pass_rate": 0.6,
+    "mean_score": 0.8,
+    "mean_duration_ms": 934.4
+  },
+  "by_model": {
+    "example-model-a": {
+      "attempts": 3,
+      "pass_rate": 0.666667,
+      "mean_score": 0.833333,
+      "mean_duration_ms": 901.2
+    },
+    "example-model-b": {
+      "attempts": 2,
+      "pass_rate": 0.5,
+      "mean_score": 0.75,
+      "mean_duration_ms": 984.2
+    }
+  },
+  "by_category": {
+    "python-correctness": {
+      "attempts": 2,
+      "pass_rate": 0.5,
+      "mean_score": 0.75,
+      "mean_duration_ms": 850.2
+    },
+    "input-validation": {
+      "attempts": 2,
+      "pass_rate": 1,
+      "mean_score": 1,
+      "mean_duration_ms": 1100
+    },
+    "tool-use": {
+      "attempts": 1,
+      "pass_rate": 0,
+      "mean_score": 0.25,
+      "mean_duration_ms": 650
+    }
+  },
+  "missing_tasks": [],
+  "unknown_attempts": [],
+  "ambiguous_attempts": [],
+  "results": [
+    {
+      "task_id": "py-001",
+      "category": "python-correctness",
+      "model": "example-model-a",
+      "run_id": "run-a-001",
+      "passed": true,
+      "score": 1,
+      "duration_ms": 842.4,
+      "checks": [
+        {
+          "name": "sorted-output",
+          "kind": "contains",
+          "passed": true,
+          "weight": 1
+        },
+        {
+          "name": "no-mutation",
+          "kind": "not_contains",
+          "passed": true,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "task_id": "py-002",
+      "category": "input-validation",
+      "model": "example-model-a",
+      "run_id": "run-a-002",
+      "passed": true,
+      "score": 1,
+      "duration_ms": 1100,
+      "checks": [
+        {
+          "name": "reject-empty",
+          "kind": "contains",
+          "passed": true,
+          "weight": 1
+        },
+        {
+          "name": "raise-error",
+          "kind": "contains",
+          "passed": true,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "task_id": "tool-003",
+      "category": "tool-use",
+      "model": "example-model-a",
+      "run_id": "run-a-003",
+      "passed": false,
+      "score": 0.5,
+      "duration_ms": 761.2,
+      "checks": [
+        {
+          "name": "calls-tool",
+          "kind": "contains",
+          "passed": false,
+          "weight": 1
+        },
+        {
+          "name": "uses-result",
+          "kind": "contains",
+          "passed": true,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "task_id": "py-001",
+      "category": "python-correctness",
+      "model": "example-model-b",
+      "run_id": "run-b-001",
+      "passed": false,
+      "score": 0.5,
+      "duration_ms": 984.2,
+      "checks": [
+        {
+          "name": "sorted-output",
+          "kind": "contains",
+          "passed": true,
+          "weight": 1
+        },
+        {
+          "name": "no-mutation",
+          "kind": "not_contains",
+          "passed": false,
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "task_id": "py-002",
+      "category": "input-validation",
+      "model": "example-model-b",
+      "run_id": "run-b-002",
+      "passed": true,
+      "score": 1,
+      "duration_ms": 1200,
+      "checks": [
+        {
+          "name": "reject-empty",
+          "kind": "contains",
+          "passed": true,
+          "weight": 1
+        },
+        {
+          "name": "raise-error",
+          "kind": "contains",
+          "passed": true,
+          "weight": 1
+        }
+      ]
+    }
+  ]
+}
